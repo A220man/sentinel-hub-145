@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "current_feature": "transport-lan-p2p",
+  "features": [
+    {
+      "id": "session-management",
+      "title": "Session persistence and management",
+      "status": "done",
+      "acceptance": [
+        "Sessions survive app restart without corruption",
+        "Archived sessions are correctly preserved in workspace.json -> global.archivedSessionIds",
+        "Re-creating sessions after message clear works without stale state",
+        "Session list reflects current active sessions only"
+      ],
+      "implementation": ["dsh_hub/session_manager.py"],
+      "tests": ["tests/test_session_manager.py"]
+    },
+    {
+      "id": "transport-lan-p2p",
+      "title": "LAN/P2P transport connectivity",
+      "status": "planned",
+      "acceptance": ["LAN discovery and connection establishment", "P2P tunnel between devices"],
+      "implementation": ["dsh_hub/transport.py"],
+      "tests": ["tests/test_transport.py"]
+    },
+    {
+      "id": "linux-mental-control",
+      "title": "Linux mental control operations",
+      "status": "planned",
+      "acceptance": ["Shizuku/ADB integration for Linux mental control functions", "getcwd/ENOSYS error handling in containerized environments"],
+      "implementation": ["linux/linux_controller.py"],
+      "tests": ["tests/test_linux_controller.py"]
+    },
+    {
+      "id": "windows-ssh",
+      "title": "Windows SSH connectivity",
+      "status": "planned",
+      "acceptance": ["SSH session establishment on Windows", "Process detection via tasklist/powershell instead of /proc/ps"],
+      "implementation": ["windows/windows_ssh.py"],
+      "tests": ["tests/test_windows_ssh.py"]
+    },
+    {
+      "id": "relay-reconnect",
+      "title": "Relay connection recovery",
+      "status": "planned",
+      "acceptance": ["Relay connection failures don't permanently block reconnection", "45-second cooldown tracking for failed paths"],
+      "implementation": ["dsh_hub/relay_manager.py"],
+      "tests": ["tests/test_relay_manager.py"]
+    }
+  ]
+}

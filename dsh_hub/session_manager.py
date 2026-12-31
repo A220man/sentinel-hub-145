@@ -148,18 +148,26 @@ def prune_archived(workspace_dir=None, workspace_file=None):
     _save_workspace(ws, workspace_dir, workspace_file)
 
 
-def list_active_sessions(workspace_dir=None, workspace_file=None):
-    """Return a list of currently active session IDs (should be 0 or 1)."""
-    ws = _load_workspace(workspace_dir, workspace_file)
+def list_active_sessions(ws=None):
+    """Return a list of currently active session IDs (should be 0 or 1).
+    
+    Accept an optional workspace dict for test isolation; if None, loads from default file.
+    """
+    if ws is None:
+        ws = _load_workspace()
     active = ws.get("global", {}).get("activeSessionId")
     if active:
         return [active]
     return []
 
 
-def list_archived_sessions(workspace_dir=None, workspace_file=None):
-    """Return list of archived session IDs."""
-    ws = _load_workspace(workspace_dir, workspace_file)
+def list_archived_sessions(ws=None):
+    """Return list of archived session IDs.
+    
+    Accept an optional workspace dict for test isolation; if None, loads from default file.
+    """
+    if ws is None:
+        ws = _load_workspace()
     return ws.get("global", {}).get("archivedSessionIds", [])
 
 
@@ -217,14 +225,16 @@ def main():
         print("Session archived. Active session cleared.")
 
     elif command == "list-active":
-        sessions = list_active_sessions(ws_dir)
+        ws = _load_workspace(ws_dir)
+        sessions = list_active_sessions(ws)
         if sessions:
             print(f"Active session: {sessions[0]}")
         else:
             print("No active sessions")
 
     elif command == "list-archived":
-        archived = list_archived_sessions(ws_dir)
+        ws = _load_workspace(ws_dir)
+        archived = list_archived_sessions(ws)
         if archived:
             print(f"Archived sessions ({len(archived)}):")
             for s in archived:
